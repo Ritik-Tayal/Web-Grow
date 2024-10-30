@@ -11,5 +11,5 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class AuthenticateRequest {
     private String email;
-    String password;
+    private String password;
 }
