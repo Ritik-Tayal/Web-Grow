@@ -13,6 +13,5 @@ import lombok.NoArgsConstructor;
 public class ValidatePasswordRequest {
 
     private String email;
-    private String otp;
     private String newPassword;
 }
