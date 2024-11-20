@@ -1,31 +1,46 @@
 package com.example.webgrow.models;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
-@Table(name="events")
+@Table(name = "events")
 @Data
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class Event {
+
     @Id
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private String imageUrl;
+
     private String title;
-    private String mode;
     private String description;
-    private String participationType;
-    private Long duration;
-    private Long participantNumber;
     private String location;
-    private LocalDateTime time;
+    private String category;
+    private int capacity;
+
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
+
+    private String mode;
+    private String imageUrl;
+
     @ManyToOne
-    @JoinColumn(name = "host_id",nullable = false)
+    @JoinColumn(name = "host_id", nullable = false)
     private User host;
+
+    @ManyToMany
+    @JoinTable(
+            name = "event_participants",
+            joinColumns = @JoinColumn(name = "event_id"),
+            inverseJoinColumns = @JoinColumn(name = "participant_id")
+    )
+    private List<User> participants;
+
+    private boolean isActive;
 }
